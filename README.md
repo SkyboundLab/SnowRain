@@ -62,7 +62,7 @@ chunks-per-tick: 2
 
 ## Build
 
-Requires JDK 21+ and Maven, Paper API `26.3.build.244-stable`:
+Requires JDK 25+ and Maven, Paper API `26.3.build.244-stable`:
 
 ```bash
 mvn -B package

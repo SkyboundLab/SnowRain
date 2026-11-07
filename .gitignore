@@ -1,0 +1,36 @@
+# Maven
+target/
+pom.xml.versionsBackup
+pom.xml.releaseBackup
+release.properties
+
+# Build output
+*.jar
+*.war
+*.ear
+*.class
+
+# Logs
+*.log
+
+# IDE / editor
+.idea/
+*.iml
+*.ipr
+*.iws
+.vscode/
+.settings/
+.project
+.classpath
+.factorypath
+.apt_generated/
+.sts4-cache/
+nbproject/private/
+nbbuild/
+dist/
+nbdist/
+.nb-gradle/
+
+# OS
+.DS_Store
+Thumbs.db
