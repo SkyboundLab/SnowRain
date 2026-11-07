@@ -1,0 +1,32 @@
+# SnowRain — replaces rain with snow.
+# How it works: Minecraft decides rain vs snow from the biome at a position.
+# While SnowRain is on and it is raining, loaded chunks in the overworld are
+# temporarily swapped to the snow biome below (per 4x4x4 biome cell, with the
+# original biome saved). The client then renders the precipitation as snow,
+# and snow layers can form on the ground. When the rain stops, or when you
+# toggle it off, every swapped chunk is restored to its original biome.
+# Nothing is changed permanently: toggling off, rain ending, or the plugin
+# disabling all restore the original biomes. A backup file is kept in the
+# plugin folder so a crash mid-snow can still be restored on next start.
+
+# Master toggle. Also flipped by /snowrain on|off|toggle (saved back here).
+enabled: false
+
+# Biome to swap to while it snows. Must be a snowy biome, e.g. SNOWY_PLAINS,
+# SNOWY_TAIGA, SNOWY_SLOPES, SNOWY_BEACH, FROZEN_PEAKS, GROVE, JAGGED_PEAKS.
+snow-biome: SNOWY_PLAINS
+
+# true (recommended): only swap biomes while it is actually raining.
+# Biomes go back to normal as soon as the rain stops, even with the toggle on.
+# false: biomes stay snowy for as long as the toggle is on, rain or shine
+# (a permanent winter mode — use only if you want that).
+only-while-raining: true
+
+# Worlds to affect. Empty = every overworld (NORMAL environment) world.
+# Nether and End worlds are always skipped — they have no rain.
+worlds: []
+
+# How many chunks to convert/restore per processing tick (every 2 ticks).
+# Higher = snow spreads faster when rain starts, but a bigger lag spike.
+# 2 is a safe default for a small server.
+chunks-per-tick: 2

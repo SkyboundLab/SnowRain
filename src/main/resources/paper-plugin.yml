@@ -1,0 +1,19 @@
+name: SnowRain
+version: ${project.version}
+main: dev.snowrain.SnowRainPlugin
+api-version: '26.3'
+description: Replaces rain with snow while toggled on. Swaps loaded biomes to a snowy biome while it rains, restores them when it stops or when toggled off.
+author: Muse
+website: https://example.invalid/snowrain
+folia-supported: true
+# NOTE: Paper plugins do NOT support YAML command declarations, and
+# JavaPlugin#getCommand throws during startup for Paper plugins.
+# /snowrain is registered in code with JavaPlugin#registerCommand
+# (Brigadier BasicCommand) — see SnowRainPlugin.onEnable.
+permissions:
+  snowrain.toggle:
+    description: Allows toggling SnowRain on/off and reloading it
+    default: op
+  snowrain.status:
+    description: Allows checking SnowRain status and debug info
+    default: true
