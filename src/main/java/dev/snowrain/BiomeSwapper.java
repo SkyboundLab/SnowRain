@@ -20,17 +20,11 @@ import java.util.Set;
 import java.util.UUID;
 import java.util.logging.Logger;
 
-/**
- * Swaps loaded chunks to the snow biome while it rains and restores them
- * afterwards. Original biomes are saved per 4x4x4 biome cell, so cave
- * biomes underneath (dripstone, lush caves, ...) survive the round trip —
- * restoring a column to a single biome would have destroyed them.
- *
- * All Bukkit calls happen on the main thread. Conversion/restoration is
- * spread over ticks (chunks-per-tick) so rain starting does not freeze
- * the server, and chunks nearest a player are converted first so the
- * snow appears where people are looking.
- */
+// Swaps loaded chunks to the snow biome while it rains and restores them
+// afterwards. Originals are saved per 4x4x4 biome cell, so cave biomes
+// underneath survive the round trip. All Bukkit calls run on the main
+// thread; conversion/restoration is spread over ticks (chunks-per-tick),
+// chunks nearest a player first.
 public class BiomeSwapper {
 
     public record ChunkCoord(String worldName, UUID worldId, int x, int z) {
@@ -43,12 +37,9 @@ public class BiomeSwapper {
         final ChunkCoord coord;
         final int minY;
         final int maxY;
-        /**
-         * Flat per-cell originals, column-major index:
-         * ((qx * 4 + qz) * quarts) + qy — so a column's cells are contiguous
-         * and the backup file's run-length encoding stays short (a column is
-         * usually one biome all the way down).
-         */
+        // Flat per-cell originals, column-major index:
+        // ((qx * 4 + qz) * quarts) + qy, so a column's cells are contiguous
+        // and the backup file's run-length encoding stays short.
         final Biome[] originals;
         /** NMS Holders for the same cells, or null when the Bukkit path was used. */
         final Object[] holders;
@@ -240,12 +231,10 @@ public class BiomeSwapper {
         return ok;
     }
 
-    /**
-     * Resend a chunk to players only if someone can actually see it.
-     * refreshChunk() re-serialises the whole chunk and is the slowest part
-     * of a swap; with no players seeing it the saved biome is enough —
-     * the client gets the right biome when it next loads the chunk.
-     */
+    // Resend a chunk to players only if someone can actually see it.
+    // refreshChunk() re-serialises the whole chunk and is the slowest part
+    // of a swap; if nobody sees it, the saved biome is enough and the
+    // client gets the right biome on next load.
     private void refreshIfSeen(World world, int chunkX, int chunkZ) {
         if (!world.getPlayersSeeingChunk(chunkX, chunkZ).isEmpty()) {
             world.refreshChunk(chunkX, chunkZ);

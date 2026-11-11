@@ -13,13 +13,10 @@ import java.util.ArrayList;
 import java.util.Collection;
 import java.util.List;
 
-/**
- * /snowrain — Paper Brigadier command (BasicCommand).
- * Paper plugins cannot use getCommand()/plugin.yml commands; they must
- * register via JavaPlugin#registerCommand with a BasicCommand.
- * Permission is checked per subcommand inside execute(), so status/debug
- * stay available to everyone while on/off/reload need snowrain.toggle.
- */
+// /snowrain command, registered via JavaPlugin#registerCommand with a
+// BasicCommand (Paper plugins have no plugin.yml commands). Permissions are
+// checked per subcommand: status/debug for everyone, on/off/reload need
+// snowrain.toggle.
 public class SnowRainCommand implements BasicCommand {
 
     private static final List<String> SUBS = List.of("on", "off", "toggle", "status", "reload", "debug");
@@ -51,8 +48,8 @@ public class SnowRainCommand implements BasicCommand {
                 }
                 plugin.setSnowEnabled(on);
                 sender.sendMessage(on
-                        ? Component.text("SnowRain ON — rain will fall as snow.", NamedTextColor.AQUA)
-                        : Component.text("SnowRain OFF — biomes are being restored, rain is rain again.", NamedTextColor.YELLOW));
+                        ? Component.text("SnowRain ON. Rain will fall as snow.", NamedTextColor.AQUA)
+                        : Component.text("SnowRain OFF. Biomes are being restored, rain is rain again.", NamedTextColor.YELLOW));
             }
             case "status" -> {
                 if (!sender.hasPermission("snowrain.status")) {

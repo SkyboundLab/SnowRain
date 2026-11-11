@@ -9,7 +9,7 @@ folia-supported: true
 # NOTE: Paper plugins do NOT support YAML command declarations, and
 # JavaPlugin#getCommand throws during startup for Paper plugins.
 # /snowrain is registered in code with JavaPlugin#registerCommand
-# (Brigadier BasicCommand) — see SnowRainPlugin.onEnable.
+# (Brigadier BasicCommand). See SnowRainPlugin.onEnable.
 permissions:
   snowrain.toggle:
     description: Allows toggling SnowRain on/off and reloading it

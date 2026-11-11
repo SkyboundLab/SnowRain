@@ -14,23 +14,14 @@ import java.util.Map;
 import java.util.Optional;
 import java.util.logging.Logger;
 
-/**
- * Fast biome access via NMS reflection.
- *
- * The Bukkit path (Block#getBiome / Block#setBiome per 4x4x4 cell) works but
- * is slow — measured 64–87 ms per chunk on Paper 26.3-244, because every
- * cell does a chunk lookup, a BlockPos allocation and a markUnsaved.
- * Going straight to the chunk's biome palette (ChunkAccess#getNoiseBiome /
- * setNoiseBiome) does the same work in ~1–2 ms per chunk, with one
- * markUnsaved at the end. All of this is reflective so the plugin still
- * compiles against the Paper API only; if any lookup fails (a different
- * Paper build, a renamed method) the plugin falls back to the Bukkit path
- * automatically.
- *
- * Uses Mojang mappings (Paper 26.3): net.minecraft.resources.Identifier
- * (not ResourceLocation), net.minecraft.core.registries.Registries.BIOME,
- * ChunkAccess.get/setNoiseBiome(int,int,int, Holder).
- */
+// Fast biome access via NMS reflection. The Bukkit path (Block#getBiome /
+// setBiome per 4x4x4 cell) works but is slow (measured 64-87 ms per chunk on
+// Paper 26.3-244); going straight to the chunk's biome palette
+// (ChunkAccess#getNoiseBiome / setNoiseBiome) does it in ~1-2 ms with one
+// markUnsaved at the end. All reflective, so it still compiles against the
+// Paper API only; if a lookup fails it falls back to the Bukkit path.
+// Uses Mojang mappings (Paper 26.3): net.minecraft.resources.Identifier (not
+// ResourceLocation), ChunkAccess.get/setNoiseBiome(int,int,int,Holder).
 public class NmsBiomeAccess {
 
     private final Logger log;
@@ -47,10 +38,9 @@ public class NmsBiomeAccess {
     private Class<?> resourceKeyClass;
     private Class<?> identifierClass;
 
-    // Per-cell methods go through MethodHandles, not Method.invoke:
-    // a chunk swap does ~3,000 per-cell calls, and Method.invoke costs
-    // ~20us each here (measured 60–210ms per chunk), while a handle
-    // costs ~1us. The once-per-chunk methods above stay as Method.
+    // Per-cell calls go through MethodHandles, not Method.invoke: a chunk
+    // swap does ~3,000 per-cell calls and Method.invoke is much slower per
+    // call. The once-per-chunk methods above stay as Method.
     private MethodHandle holderNameHandle;
     private MethodHandle getNoiseBiomeHandle;
     private MethodHandle setNoiseBiomeHandle;

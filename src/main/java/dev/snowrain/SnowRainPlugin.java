@@ -15,14 +15,11 @@ import org.bukkit.scheduler.BukkitRunnable;
 import java.util.List;
 import java.util.Locale;
 
-/**
- * SnowRain — replaces rain with snow, toggleable with /snowrain.
- *
- * Rain vs snow is decided by the biome, so while the toggle is on and it
- * rains, loaded overworld chunks are temporarily swapped to a snowy biome
- * (see BiomeSwapper). When the rain stops, the toggle goes off, or the
- * plugin disables, the original biomes are restored.
- */
+// SnowRain: replaces rain with snow, toggleable with /snowrain. Rain vs snow
+// is decided by the biome, so while the toggle is on and it rains, loaded
+// overworld chunks are temporarily swapped to a snowy biome (see
+// BiomeSwapper), then restored when the rain stops, the toggle goes off, or
+// the plugin disables.
 public class SnowRainPlugin extends JavaPlugin implements Listener {
 
     private boolean enabled;
@@ -40,7 +37,7 @@ public class SnowRainPlugin extends JavaPlugin implements Listener {
         swapper = new BiomeSwapper(this);
         getServer().getPluginManager().registerEvents(this, this);
         // Paper plugins must register commands via registerCommand, not
-        // getCommand()/plugin.yml — getCommand throws during startup.
+        // getCommand()/plugin.yml; getCommand throws during startup.
         registerCommand("snowrain", "Toggle rain-to-snow on or off",
                 List.of("sr"), new SnowRainCommand(this));
 
@@ -176,11 +173,10 @@ public class SnowRainPlugin extends JavaPlugin implements Listener {
     public void onWeatherChange(WeatherChangeEvent event) {
         World world = event.getWorld();
         if (!enabled || !isTargetWorld(world)) return;
-        // NOTE: this event fires BEFORE the weather actually changes, so
-        // world.hasStorm() still returns the OLD value here — do not use
-        // isSnowActive() (which reads hasStorm). Use the event's target
-        // state instead. That was a real bug: rain starting never converted
-        // anything until something else re-triggered it.
+        // NOTE: WeatherChangeEvent fires BEFORE the weather changes, so
+        // world.hasStorm() still returns the OLD value here. Do not use
+        // isSnowActive() (which reads hasStorm); use the event's target
+        // state instead.
         if (event.toWeatherState()) {
             // Rain starting.
             getLogger().info("SnowRain: rain started in " + world.getName() + ", swapping biomes to snow.");
