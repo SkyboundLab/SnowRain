@@ -1,37 +1,52 @@
 # SnowRain
 
-Replaces rain with snow, toggleable. Paper 26.3.
+Replaces rain with snow on Paper 26.3.
 
-Minecraft decides rain vs snow from the biome, so while SnowRain is on and it is raining, loaded overworld chunks are swapped to a snowy biome (`SNOWY_PLAINS` by default). The client then renders snow, and snow layers can form on the ground. When the rain stops, the toggle goes off, or the plugin disables, every swapped chunk is restored to its original biome.
+While enabled, rainy Overworld chunks are temporarily changed to a snowy biome. Snow can fall and build up on the ground. Original biomes are restored when rain stops, the plugin is disabled, or SnowRain is turned off.
 
-Originals are saved per 4x4x4 biome cell, so cave biomes underneath survive the round trip, and a backup file (`biomes-backup.yml`) covers a crash mid-snow. Conversion is spread over ticks, nearest players first, so rain starting does not freeze the server.
+Original biome data is backed up to prevent data loss, including underground biomes.
 
-## Install
+## Installation
 
-Drop `SnowRain-1.0.0.jar` in `plugins/` and restart.
+Place `SnowRain-1.0.0.jar` in `plugins/` and restart.
 
 ## Commands
 
-- `/snowrain on` / `off` / `toggle` (permission `snowrain.toggle`, default op)
-- `/snowrain status`: toggle state, snow biome, snowy chunk counts
-- `/snowrain reload`: reload config.yml
-- `/snowrain debug [x z]`: biome at a position
-- Alias: `/sr`
+Use `/snowrain` or `/sr`.
 
-The toggle persists in `plugins/SnowRain/config.yml`.
+| Command | Description |
+|---|---|
+| `on` / `off` | Enable or disable SnowRain. |
+| `toggle` | Toggle SnowRain. |
+| `status` | Show current status. |
+| `reload` | Reload config. |
+| `debug [x z]` | Check biome information. |
 
-## Config
+**Permission:** `snowrain.toggle` (default: op).
+
+## Configuration
+
+File: `plugins/SnowRain/config.yml`
 
 ```yaml
 enabled: false
-snow-biome: SNOWY_PLAINS   # any snowy biome, e.g. SNOWY_TAIGA, SNOWY_SLOPES
-only-while-raining: true   # false = permanent winter while toggled on
-worlds: []                 # empty = every overworld (Nether/End are always skipped)
+snow-biome: SNOWY_PLAINS
+only-while-raining: true
+worlds: []
 chunks-per-tick: 2
 ```
 
-Paper only: commands are registered with Brigadier in code, not in paper-plugin.yml.
+- `snow-biome`: Biome used for snow.
+- `only-while-raining`: Restore biomes when rain stops.
+- `worlds`: Worlds to affect. Empty means all Overworlds.
+- `chunks-per-tick`: Chunks converted per tick.
+
+Nether and End are always excluded.
 
 ## Build
 
-`mvn -B package` (JDK 25+, Maven, Paper API `26.3.build.244-stable`).
+Requires JDK 25+ and Maven.
+
+```bash
+mvn -B package
+```
